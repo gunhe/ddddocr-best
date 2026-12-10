@@ -25,14 +25,25 @@ async def fake_service():
 app.dependency_overrides[get_ocr_service] = fake_service
 
 
-def post(url: str, **kwargs):
+def request(method: str, url: str, **kwargs):
     async def run():
         async with AsyncClient(
             transport=ASGITransport(app=app), base_url="http://test"
         ) as client:
-            return await client.post(url, **kwargs)
+            return await client.request(method, url, **kwargs)
 
     return asyncio.run(run())
+
+
+def post(url: str, **kwargs):
+    return request("POST", url, **kwargs)
+
+
+def test_demo_page():
+    response = request("GET", "/")
+
+    assert response.status_code == 200
+    assert "DdddOcr Demo" in response.text
 
 
 def b64(data: bytes) -> str:

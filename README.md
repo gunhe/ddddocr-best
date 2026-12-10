@@ -20,7 +20,7 @@ cd ddddocr-best
 
 ```bash
 docker build -t ddddocr-best .
-docker run -d -p 8002:8000 --name ddddocr-best ddddocr-best
+docker run -d -p 8000:8000 --name ddddocr-best ddddocr-best
 ```
 
 直接运行：
@@ -36,7 +36,7 @@ python -m src.main
 uvicorn src.main:app --reload
 ```
 
-启动后访问 <http://localhost:8000/docs> 查看接口文档。
+启动后访问 <http://localhost:8000/> 上传图片试用，<http://localhost:8000/docs> 查看接口文档。
 
 ## OCR 识别
 

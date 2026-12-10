@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>DdddOcr Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 16px; color: #222; }
+    h1 { font-size: 22px; }
+    .row { display: flex; gap: 12px; align-items: center; margin: 16px 0; }
+    button { padding: 8px 20px; cursor: pointer; }
+    #preview { max-width: 100%; max-height: 240px; border: 1px solid #ddd; border-radius: 6px; }
+    pre { background: #f5f5f5; padding: 12px; border-radius: 6px; overflow: auto; }
+  </style>
+</head>
+<body>
+  <h1>DdddOcr Demo</h1>
+  <p>选择一张图片，调用 <code>POST /ocr</code> 查看识别结果。</p>
+
+  <div class="row">
+    <input type="file" id="file" accept="image/*">
+    <button id="run">识别</button>
+  </div>
+
+  <img id="preview" hidden alt="预览">
+  <pre id="result">等待上传...</pre>
+
+  <script>
+    const fileInput = document.getElementById("file");
+    const preview = document.getElementById("preview");
+    const result = document.getElementById("result");
+
+    fileInput.onchange = () => {
+      const file = fileInput.files[0];
+      if (!file) return;
+      preview.src = URL.createObjectURL(file);
+      preview.hidden = false;
+      result.textContent = "已选择：" + file.name;
+    };
+
+    document.getElementById("run").onclick = async () => {
+      const file = fileInput.files[0];
+      if (!file) return alert("请先选择图片");
+
+      const form = new FormData();
+      form.append("file", file);
+      result.textContent = "识别中...";
+
+      try {
+        const res = await fetch("/ocr", { method: "POST", body: form });
+        result.textContent = JSON.stringify(await res.json(), null, 2);
+      } catch (err) {
+        result.textContent = String(err);
+      }
+    };
+  </script>
+</body>
+</html>
