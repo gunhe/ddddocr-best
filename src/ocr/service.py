@@ -32,3 +32,11 @@ class OCRService:
 
 
 ocr_service = OCRService()
+
+if __name__ == "__main__":
+    import base64
+
+    with open("../../examples/ocr/example.png", "rb") as f:
+        image_bytes = f.read()
+    result = ocr_service.ocr_classification(image_bytes, probability=False)
+    print(result)
