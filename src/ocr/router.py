@@ -16,7 +16,12 @@ def _error_response(exc: Exception) -> APIResponse:
     return APIResponse(code=500, message=str(exc))
 
 
-@router.post("/ocr", response_model=APIResponse)
+@router.post(
+    "/ocr",
+    response_model=APIResponse,
+    summary="文字识别",
+    description="识别单行图片中的文字，支持文件上传或 Base64 输入。",
+)
 async def ocr_endpoint(
     file: Optional[UploadFile] = File(None),
     image: Optional[str] = Form(None),
@@ -35,7 +40,12 @@ async def ocr_endpoint(
         return _error_response(exc)
 
 
-@router.post("/slide_match", response_model=APIResponse)
+@router.post(
+    "/slide_match",
+    response_model=APIResponse,
+    summary="滑块匹配",
+    description="在背景图中定位滑块图，返回匹配位置和置信度。",
+)
 async def slide_match_endpoint(
     target_file: Optional[UploadFile] = File(None),
     background_file: Optional[UploadFile] = File(None),
@@ -55,7 +65,12 @@ async def slide_match_endpoint(
         return _error_response(exc)
 
 
-@router.post("/detection", response_model=APIResponse)
+@router.post(
+    "/detection",
+    response_model=APIResponse,
+    summary="目标检测",
+    description="检测图片中的目标区域，返回边界框坐标列表。",
+)
 async def detection_endpoint(
     file: Optional[UploadFile] = File(None),
     image: Optional[str] = Form(None),
