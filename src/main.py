@@ -8,7 +8,7 @@ from fastapi.staticfiles import StaticFiles
 
 from .ocr.router import router as ocr_router
 
-app = FastAPI(title="DdddOcr API", docs_url=None)
+app = FastAPI(title="验证码图像识别工具", docs_url=None)
 app.include_router(ocr_router)
 app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
 DEMO_PAGE = (Path(__file__).parent / "templates" / "index.html").read_text("utf-8")
@@ -18,7 +18,7 @@ DEMO_PAGE = (Path(__file__).parent / "templates" / "index.html").read_text("utf-
 async def docs():
     return get_swagger_ui_html(
         openapi_url=app.openapi_url,
-        title=app.title + " - Swagger UI",
+        title=app.title + " UI",
         swagger_ui_parameters={"defaultModelsExpandDepth": -1},
     )
 
