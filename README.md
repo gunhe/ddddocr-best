@@ -33,7 +33,13 @@ python -m src.main
 开发模式（热重载）：
 
 ```bash
-uvicorn src.main:app --reload
+uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
+```
+
+修改 `src/templates/index.html` 后重新生成页面样式：
+
+```bash
+npx @tailwindcss/cli -i src/templates/tailwind.css -o src/static/app.css --minify
 ```
 
 启动后访问 <http://localhost:8000/> 上传图片试用，<http://localhost:8000/docs> 查看接口文档。

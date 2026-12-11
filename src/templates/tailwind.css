@@ -1,0 +1,8 @@
+@import "tailwindcss";
+@source "./index.html";
+
+@layer base {
+  [hidden] {
+    display: none !important;
+  }
+}
