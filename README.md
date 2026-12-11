@@ -1,6 +1,6 @@
 # 🚀 DdddOcr API
 
-基于 FastAPI 和 DdddOcr 的 OCR API 服务。
+基于 FastAPI 和 DdddOcr 的验证码识别服务。
 
 ## 系统要求
 
@@ -23,26 +23,18 @@ docker build -t ddddocr-best .
 docker run -d -p 8000:8000 --name ddddocr-best ddddocr-best
 ```
 
-直接运行：
-
-```bash
-pip install -r requirements.txt
-python -m src.main
-```
-
 开发模式（热重载）：
 
 ```bash
 uvicorn src.main:app --host 0.0.0.0 --port 8000 --reload
 ```
 
-修改 `src/templates/index.html` 后重新生成页面样式：
 
-```bash
-npx @tailwindcss/cli -i src/templates/tailwind.css -o src/static/app.css --minify
-```
+启动后访问 
 
-启动后访问 <http://localhost:8000/> 上传图片试用，<http://localhost:8000/docs> 查看接口文档。
+<http://localhost:8000/> 上传图片试用
+
+<http://localhost:8000/docs> 查看接口文档。
 
 ## OCR 识别
 
