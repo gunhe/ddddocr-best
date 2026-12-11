@@ -46,7 +46,7 @@ npx @tailwindcss/cli -i src/templates/tailwind.css -o src/static/app.css --minif
 
 ## OCR 识别
 
-`POST /ocr`
+`POST /api/v1/ocr`
 
 | 参数 | 类型 | 说明 |
 |------|------|------|
@@ -67,12 +67,23 @@ import requests
 with open("image.jpg", "rb") as f:
     image = base64.b64encode(f.read()).decode()
 
-r = requests.post("http://localhost:8000/ocr", data={"image": image})
+r = requests.post("http://localhost:8000/api/v1/ocr", data={"image": image})
 print(r.json())
 ```
 
 文件上传方式：
 
 ```bash
-curl -X POST http://localhost:8000/ocr -F "file=@image.jpg"
+curl -X POST http://localhost:8000/api/v1/ocr -F "file=@image.jpg"
 ```
+
+## 配置
+
+`src/config.py` 从环境变量或 `src/.env` 读取：
+
+| 变量 | 默认值 | 说明 |
+|------|--------|------|
+| `APP_HOST` | `0.0.0.0` | 监听地址 |
+| `APP_PORT` | `8000` | 监听端口 |
+| `APP_DEBUG` | `false` | FastAPI 调试模式 |
+| `API_PATH` | `/api/v1` | 接口路径前缀 |

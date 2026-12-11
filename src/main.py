@@ -6,12 +6,21 @@ from fastapi.openapi.docs import get_swagger_ui_html
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
+from .config import settings
 from .ocr.router import router as ocr_router
 
-app = FastAPI(title="验证码图像识别工具", docs_url=None)
-app.include_router(ocr_router)
+API_PREFIX = settings.API_PATH.rstrip("/")
+
+app = FastAPI(
+    title="验证码图像识别工具", docs_url=None, debug=settings.APP_DEBUG
+)
+app.include_router(ocr_router, prefix=API_PREFIX)
 app.mount("/static", StaticFiles(directory=Path(__file__).parent / "static"), name="static")
-DEMO_PAGE = (Path(__file__).parent / "templates" / "index.html").read_text("utf-8")
+DEMO_PAGE = (
+    (Path(__file__).parent / "templates" / "index.html")
+    .read_text("utf-8")
+    .replace("__API_PATH__", API_PREFIX)
+)
 
 
 @app.get("/docs", include_in_schema=False)
@@ -29,4 +38,4 @@ async def demo():
 
 
 if __name__ == "__main__":
-    uvicorn.run(app, host="0.0.0.0", port=8000)
+    uvicorn.run(app, host=settings.APP_HOST, port=settings.APP_PORT)

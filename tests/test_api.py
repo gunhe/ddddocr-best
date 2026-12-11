@@ -3,8 +3,11 @@ import base64
 
 from httpx import ASGITransport, AsyncClient
 
+from src.config import settings
 from src.main import app
 from src.ocr.dependencies import get_ocr_service
+
+API = settings.API_PATH
 
 
 class FakeOCRService:
@@ -51,32 +54,34 @@ def b64(data: bytes) -> str:
 
 
 def test_ocr_base64():
-    response = post("/ocr", data={"image": b64(b"fake-image")})
+    response = post(f"{API}/ocr", data={"image": b64(b"fake-image")})
 
     assert response.json() == {"code": 200, "message": "Success", "data": "abcd"}
 
 
 def test_ocr_file_upload():
-    response = post("/ocr", files={"file": ("image.png", b"fake-image", "image/png")})
+    response = post(
+        f"{API}/ocr", files={"file": ("image.png", b"fake-image", "image/png")}
+    )
 
     assert response.json() == {"code": 200, "message": "Success", "data": "abcd"}
 
 
 def test_ocr_missing_input():
-    response = post("/ocr", data={})
+    response = post(f"{API}/ocr", data={})
 
     assert response.json()["code"] == 400
 
 
 def test_ocr_invalid_base64():
-    response = post("/ocr", data={"image": "%%%"})
+    response = post(f"{API}/ocr", data={"image": "%%%"})
 
     assert response.json()["code"] == 400
 
 
 def test_slide_match_requires_both_images():
     response = post(
-        "/slide_match", data={"target": b64(b"target")}
+        f"{API}/slide_match", data={"target": b64(b"target")}
     )
 
     assert response.json() == {
@@ -88,7 +93,7 @@ def test_slide_match_requires_both_images():
 
 def test_slide_match():
     response = post(
-        "/slide_match",
+        f"{API}/slide_match",
         data={"target": b64(b"target"), "background": b64(b"background")},
     )
 
@@ -97,7 +102,7 @@ def test_slide_match():
 
 def test_detection():
     response = post(
-        "/detection", data={"image": "data:image/png;base64," + b64(b"image")}
+        f"{API}/detection", data={"image": "data:image/png;base64," + b64(b"image")}
     )
 
     assert response.json()["data"] == [[1, 2, 3, 4, 5, 6]]

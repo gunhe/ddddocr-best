@@ -124,6 +124,7 @@
   </main>
 
   <script>
+    const API = "__API_PATH__";
     const fileInput = document.getElementById("file");
     const preview = document.getElementById("preview");
     const ocrPreviewWrap = document.getElementById("ocrPreviewWrap");
@@ -148,7 +149,7 @@
       button.disabled = true;
 
       try {
-        const res = await fetch("/ocr", { method: "POST", body: form });
+        const res = await fetch(API + "/ocr", { method: "POST", body: form });
         result.textContent = JSON.stringify(await res.json(), null, 2);
       } catch (err) {
         result.textContent = String(err);
@@ -194,7 +195,7 @@
       button.disabled = true;
 
       try {
-        const res = await fetch("/slide_match", { method: "POST", body: form });
+        const res = await fetch(API + "/slide_match", { method: "POST", body: form });
         const json = await res.json();
         slideResult.textContent = JSON.stringify(json, null, 2);
 
@@ -241,7 +242,7 @@
       button.disabled = true;
 
       try {
-        const res = await fetch("/detection", { method: "POST", body: form });
+        const res = await fetch(API + "/detection", { method: "POST", body: form });
         const json = await res.json();
         detResult.textContent = JSON.stringify(json, null, 2);
 

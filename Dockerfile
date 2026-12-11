@@ -13,5 +13,5 @@ RUN pip install --no-cache-dir -r requirements.txt -i https://pypi.tuna.tsinghua
 # 暴露端口 8000
 EXPOSE 8000
 
-# 运行应用
-CMD ["uvicorn", "src.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# 运行应用（APP_HOST / APP_PORT 由 src/config.py 读取）
+CMD ["python", "-m", "src.main"]
