@@ -49,6 +49,13 @@ def test_demo_page():
     assert "DdddOcr Demo" in response.text
 
 
+def test_demo_css():
+    response = request("GET", "/static/app.css")
+
+    assert response.status_code == 200
+    assert response.headers["content-type"].startswith("text/css")
+
+
 def b64(data: bytes) -> str:
     return base64.b64encode(data).decode()
 
